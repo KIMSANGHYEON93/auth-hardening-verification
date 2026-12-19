@@ -1,0 +1,4 @@
+ComputerName,Port,Role
+sso.example.com,443,WAP (external)
+adfs-node-01.corp.example,443,ADFS (internal)
+192.0.2.10,443,ADFS (internal)
