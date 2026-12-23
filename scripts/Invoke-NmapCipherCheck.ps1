@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     nmap ssl-enum-ciphers 스캔 결과를 읽어 레거시 프로토콜·약한 Cipher를 판정한다.
 

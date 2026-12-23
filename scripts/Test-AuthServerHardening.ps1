@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     인증 서버(AD FS·WAP·IIS)의 정보 노출과 레거시 TLS 설정을 점검해 항목별 Pass/Fail을 남긴다.
 
@@ -299,7 +299,10 @@ $results | Format-Table Target, Check, Result, Detail -AutoSize | Out-String -Wi
 if ($OutputPath) {
     $dir = Split-Path -Parent $OutputPath
     if ($dir -and -not (Test-Path $dir)) { New-Item -ItemType Directory -Path $dir | Out-Null }
-    $results | Export-Csv -Path $OutputPath -NoTypeInformation -Encoding UTF8
+    # PowerShell 7에서는 -NoTypeInformation이 기본값이라 5.1에서만 붙인다
+    $csvArgs = @{ Path = $OutputPath; Encoding = 'UTF8' }
+    if ($PSVersionTable.PSVersion.Major -lt 6) { $csvArgs.NoTypeInformation = $true }
+    $results | Export-Csv @csvArgs
     Write-Host "Saved: $OutputPath"
 }
 
